@@ -11,7 +11,7 @@ body{margin:0;background:#070208;color:#fff}
 .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#070208;border-bottom:1px solid #1a0f22;z-index:20}
 .top a{color:#b8a3c8;text-decoration:none;font-size:14px;margin:0 8px;cursor:pointer}
 .logo-top{height:42px;width:auto;object-fit:contain}
-.logo-hero{width:220px;max-width:80%;height:auto;display:block;margin:0 auto 6px}
+.logo-hero{width:120px;max-width:45%;height:auto;display:block;margin:0 auto 2px}
 .btn{border:none;cursor:pointer;padding:12px 16px;border-radius:12px;font-weight:700}
 .btn-p{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
 .btn-g{background:#1a0f22;color:#fff;border:1px solid #3a1a55}
@@ -46,7 +46,7 @@ body{margin:0;background:#070208;color:#fff}
 </head>
 <body>
 
-<!-- TOP BAR - LOGO ONLY, NO LOGIN / SIGNUP -->
+<!-- TOP BAR - LOGO ONLY, NO LOGIN / SIGNUP / ADMIN -->
 <div class="top">
 <img src="logo.jpg" alt="CardSwipe" class="logo-top" onclick="showHome()" style="cursor:pointer">
 <div style="display:flex;align-items:center;gap:2px">
@@ -64,22 +64,45 @@ body{margin:0;background:#070208;color:#fff}
 <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
 <button class="btn btn-p" onclick="showAuth('signup')">Get My Card — $9.99 →</button>
 </div>
-<!-- ADMIN BUTTON REMOVED - Admin goes to /admin -->
 </div>
+
+<!-- OUR SERVICES - STEPS TO USE -->
+<div style="background:#12081c;border:1px solid #3a1a55;border-radius:20px;padding:18px;margin:14px 0 6px">
+<h2 style="text-align:center;font-family:'Space Grotesk';font-size:24px;margin:0 0 4px">Our Services — How It Works</h2>
+<p style="text-align:center;color:#b8a3c8;font-size:14px;margin:0 0 14px">Get your real USA VISA card in 4 easy steps</p>
+<div style="display:flex;gap:12px;align-items:flex-start;background:#070208;border:1px solid #2e1545;border-radius:14px;padding:12px;margin:8px 0">
+<div style="min-width:38px;height:38px;background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">1</div>
+<div><b style="font-size:16px">Create Account & Verify KYC</b><p style="color:#aaa;font-size:13px;margin:4px 0 0;line-height:1.5">Sign up with your legal name, DOB, US address + ZIP. USA only. Takes 2 minutes.</p></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;background:#070208;border:1px solid #2e1545;border-radius:14px;padding:12px;margin:8px 0">
+<div style="min-width:38px;height:38px;background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">2</div>
+<div><b style="font-size:16px">Buy Your Card — $9.99 in Bitcoin</b><p style="color:#aaa;font-size:13px;margin:4px 0 0;line-height:1.5">Pay $9.99 with BTC. Scan QR, send, paste TXID. No bank account needed.</p></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;background:#070208;border:1px solid #2e1545;border-radius:14px;padding:12px;margin:8px 0">
+<div style="min-width:38px;height:38px;background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">3</div>
+<div><b style="font-size:16px">Admin Approves & We Issue Real VISA</b><p style="color:#aaa;font-size:13px;margin:4px 0 0;line-height:1.5">We verify + issue a REAL Lithic VISA card instantly. Not fake. Works everywhere in USA.</p></div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start;background:#070208;border:1px solid #2e1545;border-radius:14px;padding:12px;margin:8px 0">
+<div style="min-width:38px;height:38px;background:linear-gradient(135deg,#a855f7,#ec4899);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px">4</div>
+<div><b style="font-size:16px">Add Money & Swipe Anywhere</b><p style="color:#aaa;font-size:13px;margin:4px 0 0;line-height:1.5">Top-up with BTC anytime. Use on Amazon, Netflix, Walmart, Apple Pay, Google Pay. Freeze anytime.</p></div>
+</div>
+<div style="text-align:center;margin-top:14px"><button class="btn btn-p" onclick="showAuth('signup')">Start Now — Get My Card →</button></div>
+</div>
+
 <div class="card">
 <div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div>
 <div style="width:48px;height:32px;background:linear-gradient(#facc15,#a16207);border-radius:6px;margin-top:14px"></div>
 <div class="num">5312 •••• •••• 9012</div>
 <div class="row"><span>YOUR NAME</span><span>12/29</span><span>•••</span></div>
 </div>
-<p style="text-align:center;color:#888;font-size:12px">BTC: bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t • ajewoletemitope11@gmail.com<br>USA ONLY • Issued via Lithic • Real VISA</p>
+<p style="text-align:center;color:#888;font-size:12px">USA ONLY • Issued via Lithic • Real VISA</p>
 <div class="box"><b>KYC Required for LIVE USA Card</b><p style="color:#aaa;font-size:13px;line-height:1.6">Lithic requires: Full Legal Name, DOB, US Address, SSN Last 4 (for verification). Your card is issued only after Admin approves + KYC passes.</p></div>
 <div style="text-align:center;margin-top:14px"><a href="#" onclick="showAuth('login');return false" style="color:#888;font-size:13px">Already have an account? Login here</a></div>
 </div>
 
 <!-- AUTH -->
 <div class="auth" id="authBox">
-<img src="logo.jpg" style="width:80px;display:block;margin:0 auto 10px">
+<img src="logo.jpg" style="width:160px;display:block;margin:0 auto 10px">
 <h2 id="authTitle" style="text-align:center">Create Account</h2>
 <input class="field" id="auName" placeholder="Full Legal Name (as on ID)">
 <input class="field" id="auEmail" placeholder="Email">
@@ -106,7 +129,7 @@ body{margin:0;background:#070208;color:#fff}
 
 <!-- ADMIN LOGIN - HIDDEN, ONLY VIA /admin -->
 <div class="auth" id="adminBox">
-<img src="logo.jpg" style="width:80px;display:block;margin:0 auto 10px">
+<img src="logo.jpg" style="width:160px;display:block;margin:0 auto 10px">
 <h2 style="text-align:center">🔐 Admin</h2>
 <input class="field" id="adEmail" value="ajewoletemitope11@gmail.com">
 <input class="field" id="adPass" type="password" value="admin123">
@@ -134,7 +157,7 @@ body{margin:0;background:#070208;color:#fff}
 <!-- USER DASH - NO LOGIN/SIGNUP BUTTONS, ONLY LOGOUT -->
 <div class="wrap dash" id="dash">
 <div style="display:flex;justify-content:space-between;align-items:flex-start">
-<div style="display:flex;align-items:center;gap:10px"><img src="logo.png" style="height:38px"><div><h2 style="margin:0;font-size:26px">Hi, <span id="dashName"></span> 👋</h2><div style="color:#888;font-size:14px" id="dashEmail"></div></div></div>
+<div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" style="height:38px"><div><h2 style="margin:0;font-size:26px">Hi, <span id="dashName"></span> 👋</h2><div style="color:#888;font-size:14px" id="dashEmail"></div></div></div>
 <button class="btn-dark" onclick="doLogout()">Logout</button>
 </div>
 <div class="box"><div class="label">CARDSWIPE BALANCE</div><div class="big">$<span id="bal">0.00</span></div><div style="color:#888;font-size:13px;margin-top:4px">Daily Limit $1,000 • Spent $<span id="spentTop">0</span> • Left $<span id="leftTop">1000</span></div><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-p" onclick="openTop()">+ Add Money (BTC)</button><button class="btn btn-g" onclick="openBuy()">Buy Card $9.99</button></div><p id="pendNote" style="color:#22c55e;font-size:14px;margin:12px 0 0">✓ No pending payments</p></div>
@@ -198,4 +221,4 @@ function deleteUser(email){if(!confirm('Delete '+email+'?'))return;var u=GU().fi
 window.onload=function(){if(isAdminRoute()){if(localStorage.getItem('cs_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('cs_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openDash()}}}
 </script>
 </body>
-</html>
+  </html>
