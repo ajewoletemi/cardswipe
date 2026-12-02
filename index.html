@@ -46,7 +46,7 @@ body{margin:0;background:#070208;color:#fff}
 </head>
 <body>
 
-<!-- TOP BAR - LOGO ONLY, NO LOGIN / SIGNUP / ADMIN -->
+<!-- TOP BAR -->
 <div class="top">
 <img src="logo.jpg" alt="CardSwipe" class="logo-top" onclick="showHome()" style="cursor:pointer">
 <div style="display:flex;align-items:center;gap:2px">
@@ -66,7 +66,16 @@ body{margin:0;background:#070208;color:#fff}
 </div>
 </div>
 
-<!-- OUR SERVICES - STEPS TO USE -->
+<!-- CARD IMAGE - NOW BEFORE HOW IT WORKS -->
+<div class="card">
+<div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div>
+<div style="width:48px;height:32px;background:linear-gradient(#facc15,#a16207);border-radius:6px;margin-top:14px"></div>
+<div class="num">5312 •••• •••• 9012</div>
+<div class="row"><span>YOUR NAME</span><span>12/29</span><span>•••</span></div>
+</div>
+<p style="text-align:center;color:#888;font-size:12px">USA ONLY • Issued via Lithic • Real VISA</p>
+
+<!-- OUR SERVICES - AFTER CARD -->
 <div style="background:#12081c;border:1px solid #3a1a55;border-radius:20px;padding:18px;margin:14px 0 6px">
 <h2 style="text-align:center;font-family:'Space Grotesk';font-size:24px;margin:0 0 4px">Our Services — How It Works</h2>
 <p style="text-align:center;color:#b8a3c8;font-size:14px;margin:0 0 14px">Get your real USA VISA card in 4 easy steps</p>
@@ -89,13 +98,6 @@ body{margin:0;background:#070208;color:#fff}
 <div style="text-align:center;margin-top:14px"><button class="btn btn-p" onclick="showAuth('signup')">Start Now — Get My Card →</button></div>
 </div>
 
-<div class="card">
-<div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div>
-<div style="width:48px;height:32px;background:linear-gradient(#facc15,#a16207);border-radius:6px;margin-top:14px"></div>
-<div class="num">5312 •••• •••• 9012</div>
-<div class="row"><span>YOUR NAME</span><span>12/29</span><span>•••</span></div>
-</div>
-<p style="text-align:center;color:#888;font-size:12px">USA ONLY • Issued via Lithic • Real VISA</p>
 <div class="box"><b>KYC Required for LIVE USA Card</b><p style="color:#aaa;font-size:13px;line-height:1.6">Lithic requires: Full Legal Name, DOB, US Address, SSN Last 4 (for verification). Your card is issued only after Admin approves + KYC passes.</p></div>
 <div style="text-align:center;margin-top:14px"><a href="#" onclick="showAuth('login');return false" style="color:#888;font-size:13px">Already have an account? Login here</a></div>
 </div>
@@ -154,7 +156,7 @@ body{margin:0;background:#070208;color:#fff}
 <div class="box"><b>✅ History</b><div id="histList"></div></div>
 </div>
 
-<!-- USER DASH - NO LOGIN/SIGNUP BUTTONS, ONLY LOGOUT -->
+<!-- USER DASH -->
 <div class="wrap dash" id="dash">
 <div style="display:flex;justify-content:space-between;align-items:flex-start">
 <div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" style="height:38px"><div><h2 style="margin:0;font-size:26px">Hi, <span id="dashName"></span> 👋</h2><div style="color:#888;font-size:14px" id="dashEmail"></div></div></div>
@@ -221,4 +223,4 @@ function deleteUser(email){if(!confirm('Delete '+email+'?'))return;var u=GU().fi
 window.onload=function(){if(isAdminRoute()){if(localStorage.getItem('cs_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}var e=localStorage.getItem('cs_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openDash()}}}
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                                                                    </html>
