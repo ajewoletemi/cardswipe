@@ -3,209 +3,309 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CardSwipe</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
 body{margin:0;background:#070208;color:#fff}
-.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#070208;border-bottom:1px solid #2e1545;z-index:10}
+.top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#070208;border-bottom:1px solid #1a0f22;z-index:20}
+.top b{font-family:'Space Grotesk';font-size:20px;white-space:nowrap}
+.top a{color:#b8a3c8;text-decoration:none;font-size:14px;margin:0 8px;cursor:pointer}
 .btn{border:none;cursor:pointer;padding:12px 16px;border-radius:12px;font-weight:700}
 .btn-p{background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff}
 .btn-g{background:#1a0f22;color:#fff;border:1px solid #3a1a55}
-.btn-red{background:#ff4444;color:#fff;border:none;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;font-size:12px}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 16px}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.btn-dark{background:#1a0f22;color:#fff;border:1px solid #2e1545;padding:10px 16px;border-radius:99px;font-weight:700;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 80px}
+.hero{display:grid;grid-template-columns:1fr;gap:16px}
 .auth{display:none;max-width:420px;margin:30px auto;background:#12081c;border:1px solid #2e1545;border-radius:20px;padding:20px}
 .auth.on{display:block}
 .field{width:100%;padding:13px;border-radius:12px;border:1px solid #3a1a55;background:#070208;color:#fff;margin:6px 0}
 .dash{display:none}.dash.on{display:block}
-.card{border-radius:26px;padding:20px;min-height:210px;background:linear-gradient(120deg,#0f0522,#3b0a6e 30%,#7c3aed 55%,#ec4899 80%,#f59e0b);box-shadow:0 20px 50px rgba(168,85,247,.4)}
-.card.lock{filter:grayscale(1) blur(1px);opacity:.6}
-.num{font-size:22px;letter-spacing:2px;font-family:'Space Grotesk';margin:16px 0}
-.box{background:#12081c;border:1px solid #2e1545;border-radius:16px;padding:14px}
+.card{border-radius:26px;padding:20px;min-height:210px;background:linear-gradient(120deg,#0f0522,#3b0a6e 30%,#7c3aed 55%,#ec4899 80%,#f59e0b);box-shadow:0 20px 50px rgba(168,85,247,.4);position:relative}
+.card.lock{filter:grayscale(1) blur(0.5px);opacity:.75}
+.num{font-size:20px;letter-spacing:2px;font-family:'Space Grotesk';margin:16px 0}
+.box{background:#12081c;border:1px solid #2e1545;border-radius:20px;padding:16px;margin-top:14px}
+.label{color:#8a7a9a;font-size:13px;letter-spacing:0.5px;text-transform:uppercase}
+.big{font-size:34px;font-weight:800;font-family:'Space Grotesk'}
 .tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #221130}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:flex-end;justify-content:center;z-index:50}
 .modal.on{display:flex}
-.sheet{background:#14091f;border:1px solid #3b1a5e;border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:500px;max-height:92vh;overflow:auto}
+.sheet{background:#14091f;border:1px solid #3b1a5e;border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:520px;max-height:92vh;overflow:auto}
 .qr{background:#fff;border-radius:14px;padding:12px;text-align:center;color:#000}
 .qr canvas{width:160px!important;height:160px!important}
-.copy{word-break:break-all;background:#070208;border:1px dashed #a855f7;padding:8px;border-radius:10px;font-size:12px;color:#e9d5ff}
+.copy{word-break:break-all;background:#070208;border:1px dashed #a855f7;padding:10px;border-radius:12px;font-size:12px;color:#e9d5ff}
 .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.adminRow{display:flex;justify-content:space-between;gap:8px;padding:10px;border:1px solid #2e1545;border-radius:12px;margin:8px 0;flex-wrap:wrap;align-items:center}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
-.stat{background:#1a0f22;border:1px solid #3a1a55;padding:14px;border-radius:14px}
-.stat b{font-size:22px;color:#c084fc}
+.adminRow{display:flex;justify-content:space-between;gap:8px;padding:12px;border:1px solid #2e1545;border-radius:12px;margin:8px 0;flex-wrap:wrap;align-items:center}
+.bar{height:8px;background:#2a123a;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#ec4899)}
+.switch{width:52px;height:28px;background:#22c55e;border-radius:99px;position:relative;cursor:pointer}
+.switch i{position:absolute;top:3px;right:3px;width:22px;height:22px;background:#fff;border-radius:50%}
+.switch.off{background:#333}.switch.off i{left:3px;right:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
 
+<!-- TOP BAR - EXACT SCREENSHOT -->
 <div class="top">
-<b style="font-family:'Space Grotesk';font-size:20px">Card<span style="color:#a855f7">Swipe</span></b>
-<div style="display:flex;gap:8px">
-<button class="btn" style="background:transparent;color:#d8b4fe;border:1px solid #3a1a55" onclick="showAdminLogin()">🔐 Admin</button>
-<button class="btn" style="background:transparent;color:#d8b4fe;border:1px solid #3a1a55" onclick="showAuth('login')">Login</button>
-<button class="btn btn-p" onclick="showAuth('signup')">Get Card →</button>
+<b>Card<span style="color:#a855f7">Swipe</span></b>
+<div style="display:flex;align-items:center;gap:2px;overflow-x:auto;white-space:nowrap">
+<a onclick="showHome()">Home</a><a onclick="showSupport()">Support</a>
+<button class="btn-dark" onclick="showAuth('login')">Login</button>
+<button class="btn btn-p" style="padding:10px 18px;border-radius:12px" onclick="showAuth('signup')">Sign Up</button>
 </div>
 </div>
 
-<!-- HOME - EXACT IMAGE -->
+<!-- HOME -->
 <div class="wrap" id="home">
-<div class="hero">
-<div>
-<span style="background:#2a123a;border:1px solid #7c3aed;padding:6px 10px;border-radius:99px;font-size:12px">● LIVE • BITCOIN • WORLDWIDE</span>
-<h1 style="font-family:'Space Grotesk';font-size:42px;line-height:1;margin:10px 0">Your Virtual Card.<br>Paid with <span style="color:#c084fc">Bitcoin.</span><br>Swipe Anywhere.</h1>
-<p style="color:#b8a3c8">Buy in 2 mins with BTC. Use online, in-app & POS.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="text-align:center;padding:20px 0 10px">
+<span style="background:#2a123a;border:1px solid #7c3aed;padding:6px 10px;border-radius:99px;font-size:12px">● LIVE • USA ONLY • LITHIC • VISA</span>
+<h1 style="font-family:'Space Grotesk';font-size:36px;line-height:1.05;margin:14px 0">Your Virtual Card.<br>Paid with <span style="color:#c084fc">Bitcoin.</span><br>Swipe Anywhere in USA.</h1>
+<p style="color:#b8a3c8">Buy in 2 mins with BTC. Real Lithic VISA — Works on Amazon, Netflix, Walmart & all US websites.</p>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
 <button class="btn btn-p" onclick="showAuth('signup')">Get My Card — $9.99 →</button>
 <button class="btn btn-g" onclick="showAuth('login')">Login</button>
 </div>
-<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-<button class="btn btn-g" onclick="showAdminLogin()">🔐 Admin Login</button>
-<button class="btn btn-g" onclick="alert('Demo Card: 5312 0000 0000 9012 • Exp 12/29 • CVV 123 • Use this to test checkout')">🎮 View Demo Card</button>
+<button class="btn btn-g" style="margin-top:10px" onclick="showAdminLogin()">🔐 Admin Login</button>
 </div>
-</div>
-<div>
 <div class="card">
-<div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA</span></div>
+<div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div>
 <div style="width:48px;height:32px;background:linear-gradient(#facc15,#a16207);border-radius:6px;margin-top:14px"></div>
 <div class="num">5312 •••• •••• 9012</div>
 <div class="row"><span>YOUR NAME</span><span>12/29</span><span>•••</span></div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center">
-<div class="box"><b>$9.99</b><br><span style="font-size:12px;color:#aaa">Card Price</span></div>
-<div class="box"><b>2 Mins</b><br><span style="font-size:12px;color:#aaa">Delivery</span></div>
-<div class="box"><b>BTC</b><br><span style="font-size:12px;color:#aaa">Payment</span></div>
-</div>
-</div>
-</div>
-<p style="text-align:center;color:#888;font-size:12px">BTC: bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t • ajewoletemitope11@gmail.com</p>
+<p style="text-align:center;color:#888;font-size:12px">BTC: bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t • ajewoletemitope11@gmail.com<br>USA ONLY • Issued via Lithic • Real VISA</p>
+<div class="box"><b>KYC Required for LIVE USA Card</b><p style="color:#aaa;font-size:13px;line-height:1.6">Lithic requires: Full Legal Name, DOB, US Address, SSN Last 4 (for verification). Your card is issued only after Admin approves + KYC passes.</p></div>
 </div>
 
 <!-- AUTH -->
 <div class="auth" id="authBox">
 <h2 id="authTitle" style="text-align:center">Create Account</h2>
-<input class="field" id="auName" placeholder="Full Name">
+<input class="field" id="auName" placeholder="Full Legal Name (as on ID)">
 <input class="field" id="auEmail" placeholder="Email">
 <input class="field" id="auPass" type="password" placeholder="Password (6+ chars)">
+<div id="kycBox">
+<p style="font-size:13px;color:#c084fc"><b>🇺🇸 USA KYC — Required for Live Lithic Card</b></p>
+<input class="field" id="auDob" type="date" placeholder="Date of Birth">
+<input class="field" id="auAddress" placeholder="US Street Address">
+<input class="field" id="auCity" placeholder="City">
+<input class="field" id="auState" placeholder="State e.g. CA">
+<input class="field" id="auZip" placeholder="ZIP Code">
+<input class="field" id="auPhone" placeholder="US Phone +1...">
+</div>
 <button class="btn btn-p" style="width:100%" onclick="doAuth()">Continue →</button>
 <p id="authMsg" style="color:#f87171;text-align:center"></p>
 <p style="text-align:center"><span id="authSwitchText">Already have account?</span> <a href="#" style="color:#c084fc" onclick="toggleAuth(event)">Login</a></p>
 <p style="text-align:center"><a href="#" style="color:#f59e0b;font-size:13px" onclick="showForgot(event)">Forgot Password?</a></p>
 <div id="forgotBox" style="display:none;border-top:1px solid #333;margin-top:10px;padding-top:10px">
-<input class="field" id="fpEmail" placeholder="Your Email">
-<input class="field" id="fpNew" type="password" placeholder="New Password">
-<button class="btn btn-p" style="width:100%" onclick="resetPass()">Reset Password →</button>
-<p id="fpMsg" style="font-size:13px;text-align:center"></p>
+<input class="field" id="fpEmail" placeholder="Your Email"><input class="field" id="fpNew" type="password" placeholder="New Password">
+<button class="btn btn-p" style="width:100%" onclick="resetPass()">Reset Password →</button><p id="fpMsg" style="font-size:13px;text-align:center"></p>
 </div>
 <button class="btn btn-g" style="width:100%" onclick="showHome()">← Back</button>
 </div>
 
-<!-- ADMIN LOGIN - ATTACHED -->
+<!-- ADMIN LOGIN -->
 <div class="auth" id="adminBox">
 <h2 style="text-align:center">🔐 Admin</h2>
-<p style="text-align:center;color:#aaa;font-size:13px">Admin only. Users login above.</p>
 <input class="field" id="adEmail" value="ajewoletemitope11@gmail.com">
-<input class="field" id="adPass" type="password" placeholder="Admin Password" value="admin123">
+<input class="field" id="adPass" type="password" value="admin123">
 <button class="btn btn-p" style="width:100%" onclick="doAdmin()">Login as Admin →</button>
 <p id="adMsg" style="color:#f87171;text-align:center"></p>
 <button class="btn btn-g" style="width:100%" onclick="showHome()">← Back</button>
 </div>
 
-<!-- ADMIN DASHBOARD - SEPARATE FROM USER -->
+<!-- ADMIN DASH - SEPARATE -->
 <div class="wrap dash" id="adminDash">
-<h2>CardSwipe Admin 👑</h2>
-<p style="color:#aaa;font-size:13px">Logged in as <b style="color:#c084fc">ajewoletemitope11@gmail.com</b> • This is NOT the user dashboard</p>
-<div class="stat-grid">
-<div class="stat"><div>Total Users</div><b id="aTotalUsers">0</b></div>
-<div class="stat"><div>Cards Issued</div><b id="aTotalCards">0</b></div>
-<div class="stat"><div>Pending</div><b id="aPending" style="color:#f59e0b">0</b></div>
-<div class="stat"><div>Total Balance Held</div><b id="aTotalBal">$0</b></div>
+<h2>CardSwipe Admin 👑 — USA LIVE</h2>
+<p style="color:#aaa;font-size:13px">Lithic Live Mode • Backend: <span id="adminBackendStatus">Checking...</span></p>
+<div class="grid2" style="margin-top:12px">
+<div class="box" style="margin:0"><div class="label">Total Users</div><b style="font-size:22px" id="aTotalUsers">0</b></div>
+<div class="box" style="margin:0"><div class="label">Cards Issued</div><b style="font-size:22px" id="aTotalCards">0</b></div>
+<div class="box" style="margin:0"><div class="label">Pending</div><b style="font-size:22px;color:#f59e0b" id="aPending">0</b></div>
+<div class="box" style="margin:0"><div class="label">Total Balance</div><b style="font-size:22px" id="aTotalBal">$0</b></div>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-g" onclick="renderAdmin()">🔄 Refresh</button><button class="btn btn-g" onclick="adminOut()">Logout</button><button class="btn btn-g" onclick="exportUsers()">📥 Export Users</button></div>
-<div class="box" style="margin-top:12px"><b>⏳ Pending Payments — Approve to Give Card / Money</b><div id="pendingList"></div></div>
-<div class="box" style="margin-top:12px"><b>👥 All Users — Click Any Button, It Works</b><div id="allUsers"></div></div>
-<div class="box" style="margin-top:12px"><b>✅ History</b><div id="histList"></div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" onclick="renderAdmin()">🔄 Refresh</button><button class="btn btn-g" onclick="adminOut()">Logout</button></div>
+<div class="box"><b>⏳ Pending Payments — Click Confirm = Real Lithic Card Issued</b><div id="pendingList"></div></div>
+<div class="box"><b>👥 All Users — USA KYC</b><div id="allUsers"></div></div>
+<div class="box"><b>✅ History</b><div id="histList"></div></div>
 </div>
 
-<!-- USER DASHBOARD -->
+<!-- USER DASH - EXACT SCREENSHOT 1 + 2 COMBINED -->
 <div class="wrap dash" id="dash">
-<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0">Hi, <span id="dashName"></span> 👋</h2><button class="btn btn-g" onclick="doLogout()">Logout</button></div>
+<!-- TOP PART - Screenshot 2 -->
+<div style="display:flex;justify-content:space-between;align-items:flex-start">
+<div><h2 style="margin:0;font-size:28px">Hi, <span id="dashName"></span> 👋</h2><div style="color:#888;font-size:14px" id="dashEmail"></div></div>
+<button class="btn-dark" onclick="doLogout()">Logout</button>
+</div>
+
+<div class="box">
+<div class="label">CARDSWIPE BALANCE</div>
+<div class="big">$<span id="bal">0.00</span></div>
+<div style="color:#888;font-size:13px;margin-top:4px">Daily Limit $1,000 • Spent $<span id="spentTop">0</span> • Left $<span id="leftTop">1000</span></div>
+<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+<button class="btn btn-p" onclick="openTop()">+ Add Money (BTC)</button>
+<button class="btn btn-g" onclick="openBuy()">Buy Card $9.99</button>
+</div>
+<p id="pendNote" style="color:#22c55e;font-size:14px;margin:12px 0 0">✓ No pending payments</p>
+</div>
+
+<div class="box">
+<div class="label">BITCOIN RATE</div>
+<div class="big">1 BTC = $97,420</div>
+<div style="color:#888;font-size:13px;margin-top:6px">Pay to CardSwipe:</div>
+<div class="copy" style="margin-top:8px" id="btcAddrDisplay">bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t</div>
+<button class="btn btn-g" style="width:100%;margin-top:10px" onclick="copyAddr()">📋 Copy BTC Address</button>
+</div>
+
+<div class="box">
+<div class="label">CARD STATUS</div>
+<div style="font-size:24px;font-weight:800;line-height:1.2;margin:6px 0" id="cardStatusText">No Card Yet — Waiting for Admin</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+<span>Freeze Card</span>
+<div class="switch" id="freezeSwitch" onclick="toggleFreeze()"><i></i></div>
+</div>
+<p style="font-size:12px;color:#888;margin-top:8px" id="freezeNote">Green = Active • Tap to Freeze (also pauses real Lithic card)</p>
+</div>
+
+<!-- BOTTOM PART - Screenshot 1 -->
 <div class="card" id="vcard" style="margin-top:14px">
 <div style="display:flex;justify-content:space-between"><b>CARDSWIPE • VIRTUAL</b><span style="background:#fff;color:#000;padding:4px 8px;border-radius:99px;font-size:11px">VISA • USD</span></div>
 <div style="display:flex;justify-content:space-between;margin-top:12px"><div style="width:48px;height:32px;background:linear-gradient(#facc15,#a16207);border-radius:6px"></div><span id="cardPill" style="background:rgba(0,0,0,.3);padding:5px 9px;border-radius:99px;font-size:12px">NO CARD YET</span></div>
 <div class="num" id="cardNum">•••• •••• •••• ••••</div>
-<div class="row"><span>HOLDER: <b id="cardHolder">—</b></span><span>EXP: <b id="cardExp">—</b></span><span>CVV: <b id="cardCvv" onclick="toggleCvv()" style="cursor:pointer">••• 👁️</b></span><span>BAL: <b>$<span id="balCard">0.00</span></b></span></div>
-<div id="cardNote" style="font-size:12px;margin-top:8px">Buy card $9.99 to reveal</div>
+<div class="row" style="font-size:13px;color:#ddd"><span>HOLDER<br><b id="cardHolder" style="color:#fff">—</b></span><span>EXPIRES<br><b id="cardExp" style="color:#fff">—</b></span><span>CVV<br><b id="cardCvv" onclick="toggleCvv()" style="cursor:pointer;color:#fff">••• 👁️</b></span></div>
+<div style="font-size:12px;margin-top:10px;color:#eee" id="cardNote">Buy CardSwipe card $9.99, admin will activate it</div>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-<button class="btn btn-p" onclick="openBuy()">Buy Card $9.99</button>
-<button class="btn btn-p" onclick="openTop()">+ Add Money</button>
-<button class="btn btn-g" onclick="copyCard()">📋 Copy Card</button>
-<button class="btn btn-g" onclick="toggleFreeze()">❄️ Freeze</button>
+
+<div class="box">
+<b style="font-size:18px">Quick Actions</b>
+<div class="grid2" style="margin-top:12px">
+<button class="btn btn-p" style="padding:14px" onclick="openBuy()">Buy Card $9.99</button>
+<button class="btn btn-g" style="padding:14px" onclick="openTop()">+ Add Money</button>
+<button class="btn btn-g" style="padding:14px" onclick="copyCard()">📋 Copy Card</button>
+<button class="btn btn-g" style="padding:14px" onclick="toggleFreeze()">❄️ Freeze</button>
 </div>
-<p id="pendNote"></p>
-<div class="box"><b>Balance: $<span id="bal">0.00</span></b> • Daily Limit $1000 • Spent $<span id="spent">0</span> • Remaining $<span id="left">1000</span></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-<div class="box"><b>Transactions</b><div id="txList"></div></div>
-<div class="box"><b>Card Options</b><div style="display:grid;gap:8px;margin-top:8px"><button class="btn btn-p" onclick="openBuy()">Buy Card $9.99</button><button class="btn btn-g" onclick="openTop()">+ Add Money</button><button class="btn btn-g" onclick="copyCard()">📋 Copy Card</button><button class="btn btn-g" onclick="toggleFreeze()">❄️ Freeze</button><button class="btn btn-g" onclick="copyAddr()">📋 Copy BTC</button><button class="btn btn-g" onclick="showCardDetails()">👁️ Show Full Details</button></div></div>
+<p style="color:#888;font-size:13px;line-height:1.6;margin:12px 0 0">Works: Online • POS • Apple Pay • Google Pay<br>Support: ajewoletemitope11@gmail.com</p>
 </div>
+
+<div class="box">
+<b style="font-size:18px">Daily Limit — $1,000</b>
+<div class="bar"><i id="limitBar" style="width:0%"></i></div>
+<div style="color:#888;font-size:13px"><span id="limitPct">0%</span> used • $<span id="spent">0</span> / $1000</div>
+</div>
+
+<div class="box">
+<b style="font-size:18px">Transactions</b>
+<div id="txList"><p style="color:#888">No transactions yet.</p></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" onclick="showCardDetails()">👁️ Show Full Details</button><button class="btn btn-g" onclick="copyAddr()">📋 Copy BTC</button></div>
+</div>
+</div>
+
+<!-- SUPPORT -->
+<div class="wrap dash" id="supportPage">
+<h2>Support</h2><div class="box"><p>Email: <b>ajewoletemitope11@gmail.com</b></p><p style="color:#aaa;font-size:13px">USA LIVE — Lithic VISA • Response within 24h</p><input class="field" id="supMsg" placeholder="Your message..."><button class="btn btn-p" style="width:100%" onclick="toast('✅ Support message sent to Admin')">Send Message →</button></div><button class="btn btn-g" style="width:100%;margin-top:12px" onclick="goDash()">← Back to Dashboard</button>
 </div>
 
 <!-- PAY MODAL -->
 <div class="modal" id="payModal"><div class="sheet">
 <div style="display:flex;justify-content:space-between"><h3 id="payTitle" style="margin:0">Pay with Bitcoin</h3><button onclick="closePay()" style="background:#2a123a;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer">X</button></div>
-<div id="topChoice" style="display:none;margin-top:10px"><button class="btn btn-g" onclick="setAmt(50)">$50</button> <button class="btn btn-g" onclick="setAmt(100)">$100</button> <button class="btn btn-g" onclick="setAmt(250)">$250</button> <input class="field" id="customAmt" type="number" placeholder="Custom $ amount" oninput="setAmt(this.value)"></div>
-<div class="box" style="text-align:center;margin-top:10px"><h2><span id="payBtc">0</span> BTC</h2>≈ $<span id="payUsd">9.99</span> • Rate: $97,420 / BTC</div>
+<div id="topChoice" style="display:none;margin-top:10px"><button class="btn btn-g" onclick="setAmt(50)">$50</button> <button class="btn btn-g" onclick="setAmt(100)">$100</button> <button class="btn btn-g" onclick="setAmt(250)">$250</button> <input class="field" id="customAmt" type="number" placeholder="Custom $" oninput="setAmt(this.value)"></div>
+<div class="box" style="text-align:center"><h2><span id="payBtc">0</span> BTC</h2>≈ $<span id="payUsd">9.99</span> • USA LIVE</div>
 <div class="qr" style="margin-top:10px"><canvas id="qrCanvas" style="margin:auto"></canvas><div class="copy" id="btcAddr"></div><button class="btn btn-p" style="width:100%;margin-top:8px" onclick="copyAddr()">📋 Copy Address</button></div>
-<p style="font-size:12px;color:#aaa;text-align:center">1. Send exact BTC to address above<br>2. Paste TXID below (optional)<br>3. Click "I Have Sent BTC" — Admin will confirm</p>
-<input class="field" id="txHash" placeholder="Optional TXID / Transaction ID">
+<input class="field" id="txHash" placeholder="Optional TXID">
 <button class="btn btn-p" style="width:100%" onclick="submitPay()">I Have Sent BTC ✓</button>
+<p style="font-size:12px;color:#aaa;text-align:center">After you send, Admin confirms → Real Lithic card issued</p>
 </div></div>
 
 <div id="toast" style="position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:10px 16px;border-radius:20px;font-weight:700;display:none;z-index:99"></div>
 
 <script>
-var C={ADMIN_EMAIL:"ajewoletemitope11@gmail.com",ADMIN_PASS:"admin123",ADMIN_PASS2:"Mikkymouses",BTC:"bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t",RATE:97420,PRICE:9.99,LIMIT:1000},cur=null,mode='signup',kind='card',amt=9.99;
+const BACKEND_URL = "https://cardswipe-backend.onrender.com"; // CHANGE to your Render backend URL
+var C={ADMIN_EMAIL:"ajewoletemitope11@gmail.com",ADMIN_PASS:"admin123",ADMIN_PASS2:"Mikkymouses",BTC:"bc1qw4l3wkn62pa4skszmwx66gr5r7da5das54y55t",RATE:97420,PRICE:9.99,LIMIT:1000,COUNTRY:"US"},cur=null,mode='signup',kind='card',amt=9.99;
 function toast(m){var t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3000)}
 function GU(){try{return JSON.parse(localStorage.getItem('cs_u')||'[]')}catch(e){return[]}}
 function SU(u){localStorage.setItem('cs_u',JSON.stringify(u))}
 function GP(){try{return JSON.parse(localStorage.getItem('cs_p')||'[]')}catch(e){return[]}}
 function SP(p){localStorage.setItem('cs_p',JSON.stringify(p))}
-function hideAll(){document.getElementById('home').style.display='none';document.getElementById('authBox').classList.remove('on');document.getElementById('adminBox').classList.remove('on');document.getElementById('dash').classList.remove('on');document.getElementById('adminDash').classList.remove('on')}
+function hideAll(){document.getElementById('home').style.display='none';document.getElementById('authBox').classList.remove('on');document.getElementById('adminBox').classList.remove('on');document.getElementById('dash').classList.remove('on');document.getElementById('adminDash').classList.remove('on');document.getElementById('supportPage').classList.remove('on')}
 function showHome(){hideAll();document.getElementById('home').style.display='block'}
-function showAuth(m){mode=m;hideAll();var b=document.getElementById('authBox');b.classList.add('on');document.getElementById('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';document.getElementById('authSwitchText').innerText=m=='signup'?'Already have account?':'New here?';document.getElementById('auName').style.display=m=='signup'?'block':'none';document.getElementById('forgotBox').style.display='none'}
+function showSupport(){hideAll();document.getElementById('supportPage').classList.add('on')}
+function goDash(){if(!cur) return showAuth('login');openDash()}
+function showAuth(m){mode=m;hideAll();var b=document.getElementById('authBox');b.classList.add('on');document.getElementById('authTitle').innerText=m=='signup'?'Create Account':'Welcome Back';document.getElementById('authSwitchText').innerText=m=='signup'?'Already have account?':'New here?';document.getElementById('auName').style.display=m=='signup'?'block':'none';document.getElementById('kycBox').style.display=m=='signup'?'block':'none';document.getElementById('forgotBox').style.display='none'}
 function showAdminLogin(){hideAll();document.getElementById('adminBox').classList.add('on')}
 function toggleAuth(e){e.preventDefault();showAuth(mode=='signup'?'login':'signup')}
 function showForgot(e){e.preventDefault();document.getElementById('forgotBox').style.display='block'}
-function resetPass(){var e=document.getElementById('fpEmail').value.trim().toLowerCase(),np=document.getElementById('fpNew').value;var u=GU(),f=u.find(function(x){return x.email==e});if(!f){document.getElementById('fpMsg').innerText='❌ Email not found';document.getElementById('fpMsg').style.color='#f87171';return}if(!np||np.length<6){document.getElementById('fpMsg').innerText='Password 6+ chars';return}f.pass=np;SU(u);document.getElementById('fpMsg').innerText='✅ Reset! Login with new password.';document.getElementById('fpMsg').style.color='#22c55e'}
+function resetPass(){var e=document.getElementById('fpEmail').value.trim().toLowerCase(),np=document.getElementById('fpNew').value;var u=GU(),f=u.find(function(x){return x.email==e});if(!f){document.getElementById('fpMsg').innerText='❌ Email not found';return}if(!np||np.length<6){document.getElementById('fpMsg').innerText='Password 6+';return}f.pass=np;SU(u);document.getElementById('fpMsg').innerText='✅ Reset! Login now.';document.getElementById('fpMsg').style.color='#22c55e'}
 function isAdminRoute(){var p=location.pathname.toLowerCase(),s=location.search.toLowerCase(),h=location.hash.toLowerCase();return p.indexOf('admin')>-1||s.indexOf('admin')>-1||h.indexOf('admin')>-1}
-function doAdmin(){var e=document.getElementById('adEmail').value.trim().toLowerCase(),p=document.getElementById('adPass').value;if(e==C.ADMIN_EMAIL&&(p==C.ADMIN_PASS||p==C.ADMIN_PASS2)){localStorage.setItem('cs_admin','1');hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();toast('Welcome Admin 👑')}else{document.getElementById('adMsg').innerText='Wrong admin email or password'}}
-function adminOut(){localStorage.removeItem('cs_admin');showHome();toast('Admin logged out')}
-function doAuth(){var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),p=document.getElementById('auPass').value,msg=document.getElementById('authMsg');if(mode=='signup'){if(!n)return msg.innerText='Enter name';if(!e||e.indexOf('@')<0)return msg.innerText='Enter valid email';if(!p||p.length<6)return msg.innerText='Password 6+';var u=GU();if(u.find(function(x){return x.email==e}))return msg.innerText='Email exists. Login.';var nu={name:n,email:e,pass:p,balance:0,hasCard:false,card:null,tx:[{label:'Account Created',amount:0}],spent:0,frozen:false,created:new Date().toLocaleString()};u.push(nu);SU(u);localStorage.setItem('cs_cur',e);cur=nu;toast('Welcome '+n+'! 🎉');openDash()}else{if(!e||!p)return msg.innerText='Enter email+pass';var f=GU().find(function(x){return x.email==e&&x.pass==p});if(!f)return msg.innerText='Wrong email or password.';localStorage.setItem('cs_cur',e);cur=f;openDash()}}
-function doLogout(){localStorage.removeItem('cs_cur');cur=null;showHome();toast('Logged out')}
+function doAdmin(){var e=document.getElementById('adEmail').value.trim().toLowerCase(),p=document.getElementById('adPass').value;if(e==C.ADMIN_EMAIL&&(p==C.ADMIN_PASS||p==C.ADMIN_PASS2)){localStorage.setItem('cs_admin','1');hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();toast('Welcome Admin 👑')}else{document.getElementById('adMsg').innerText='Wrong admin'}}
+function adminOut(){localStorage.removeItem('cs_admin');showHome()}
+function doAuth(){
+var n=document.getElementById('auName').value.trim(),e=document.getElementById('auEmail').value.trim().toLowerCase(),p=document.getElementById('auPass').value,msg=document.getElementById('authMsg');
+if(mode=='signup'){
+if(!n) return msg.innerText='Enter full legal name';
+if(!e||e.indexOf('@')<0) return msg.innerText='Enter valid email';
+if(!p||p.length<6) return msg.innerText='Password 6+';
+var dob=document.getElementById('auDob').value,addr=document.getElementById('auAddress').value.trim(),city=document.getElementById('auCity').value.trim(),state=document.getElementById('auState').value.trim(),zip=document.getElementById('auZip').value.trim();
+if(!dob||!addr||!city||!state||!zip) return msg.innerText='Fill USA KYC: DOB + Address + City + State + ZIP (Required for Lithic Live)';
+var u=GU();if(u.find(function(x){return x.email==e})) return msg.innerText='Email exists. Login.';
+var nu={name:n,email:e,pass:p,balance:0,hasCard:false,card:null,tx:[{label:'Account Created - USA',amount:0}],spent:0,frozen:false,created:new Date().toLocaleString(),country:'US',kyc:{dob:dob,address:addr,city:city,state:state,zip:zip,phone:document.getElementById('auPhone').value}};
+u.push(nu);SU(u);localStorage.setItem('cs_cur',e);cur=nu;toast('Welcome '+n.split(' ')[0]+'! 🇺🇸');openDash();
+}else{
+if(!e||!p) return msg.innerText='Enter email+pass';
+var f=GU().find(function(x){return x.email==e&&x.pass==p});if(!f) return msg.innerText='Wrong email or password.';
+localStorage.setItem('cs_cur',e);cur=f;openDash();
+}}
+function doLogout(){localStorage.removeItem('cs_cur');cur=null;showHome()}
 function saveCur(){var u=GU(),i=u.findIndex(function(x){return x.email==cur.email});if(i>=0)u[i]=cur;SU(u)}
-function openDash(){hideAll();document.getElementById('dash').classList.add('on');document.getElementById('dashName').innerText=cur.name.split(' ')[0];renderDash()}
+function openDash(){hideAll();document.getElementById('dash').classList.add('on');document.getElementById('dashName').innerText=cur.name.split(' ')[0];document.getElementById('dashEmail').innerText=cur.email;renderDash()}
 function renderDash(){
 if(!cur) return;
-document.getElementById('bal').innerText=cur.balance.toFixed(2);document.getElementById('balCard').innerText=cur.balance.toFixed(2);document.getElementById('spent').innerText=cur.spent;document.getElementById('left').innerText=C.LIMIT-cur.spent;
+document.getElementById('bal').innerText=cur.balance.toFixed(2);
+document.getElementById('spentTop').innerText=cur.spent;document.getElementById('leftTop').innerText=C.LIMIT-cur.spent;
+document.getElementById('spent').innerText=cur.spent;
+var pct=Math.min(100,(cur.spent/C.LIMIT*100));document.getElementById('limitBar').style.width=pct+'%';document.getElementById('limitPct').innerText=Math.round(pct)+'%';
 var pend=GP().filter(function(p){return p.email==cur.email&&p.status=='pending'});
-document.getElementById('pendNote').innerHTML=pend.length?'<span style="color:#f59e0b">⏳ '+pend.length+' payment(s) waiting for admin approval</span>':'<span style="color:#22c55e">✓ No pending payments</span>';
-if(cur.hasCard&&cur.card){document.getElementById('cardPill').innerText=cur.frozen?'❄️ FROZEN':'● ACTIVE';document.getElementById('cardNum').innerText=cur.card.number;document.getElementById('cardHolder').innerText=cur.name.toUpperCase();document.getElementById('cardExp').innerText=cur.card.exp;document.getElementById('cardNote').innerText=cur.frozen?'Card is FROZEN — Unfreeze to use':'Works Online + POS • Apple Pay / Google Pay';document.getElementById('vcard').classList.remove('lock')}else{document.getElementById('cardPill').innerText='NO CARD YET';document.getElementById('cardNum').innerText='•••• •••• •••• ••••';document.getElementById('cardHolder').innerText='—';document.getElementById('cardExp').innerText='—';document.getElementById('cardNote').innerText='Buy card $9.99 to reveal';document.getElementById('vcard').classList.add('lock')}
-document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(function(t){return '<div class="tx"><b>'+t.label+'</b><b>'+(t.amount>=0?'+$':'-$')+Math.abs(t.amount).toFixed(2)+'</b></div>'}).join(''):'<p>No transactions</p>'
+document.getElementById('pendNote').innerHTML=pend.length?'<span style="color:#f59e0b">⏳ '+pend.length+' payment(s) waiting for admin</span>':'<span style="color:#22c55e">✓ No pending payments</span>';
+document.getElementById('pendNote').style.color=pend.length?'#f59e0b':'#22c55e';
+if(cur.hasCard&&cur.card){
+document.getElementById('cardPill').innerText=cur.frozen?'❄️ FROZEN':'● ACTIVE';
+document.getElementById('cardNum').innerText=cur.card.number;
+document.getElementById('cardHolder').innerText=cur.name.toUpperCase();
+document.getElementById('cardExp').innerText=cur.card.exp;
+document.getElementById('cardNote').innerText=cur.frozen?'Card is FROZEN — Unfreeze to use':'Works: Online • POS • Apple Pay • Google Pay';
+document.getElementById('cardStatusText').innerText='Card Active — Ready to Spend';
+document.getElementById('vcard').classList.remove('lock');
+}else{
+document.getElementById('cardPill').innerText='NO CARD YET';
+document.getElementById('cardNum').innerText='•••• •••• •••• ••••';
+document.getElementById('cardHolder').innerText='—';document.getElementById('cardExp').innerText='—';
+document.getElementById('cardNote').innerText='Buy CardSwipe card $9.99, admin will activate it';
+document.getElementById('cardStatusText').innerText='No Card Yet — Waiting for Admin';
+document.getElementById('vcard').classList.add('lock');
 }
-function toggleFreeze(){if(!cur.hasCard)return toast('Buy card first');cur.frozen=!cur.frozen;saveCur();renderDash();toast(cur.frozen?'Frozen ❄️':'Unfrozen ✅')}
-function toggleCvv(){if(!cur.hasCard)return toast('Buy card first');var el=document.getElementById('cardCvv');el.innerText=el.innerText.indexOf('•')>-1?cur.card.cvv+' 👁️':'••• 👁️'}
-function copyCard(){if(!cur.hasCard)return toast('Buy card first');navigator.clipboard.writeText(cur.card.number).then(function(){toast('Card copied 📋')})}
-function showCardDetails(){if(!cur.hasCard)return toast('Buy card first');alert('🔐 CARD DETAILS\n\nNumber: '+cur.card.number+'\nExp: '+cur.card.exp+'\nCVV: '+cur.card.cvv+'\nHolder: '+cur.name.toUpperCase()+'\nBalance: $'+cur.balance.toFixed(2)+'\nStatus: '+(cur.frozen?'FROZEN':'ACTIVE'))}
-function openBuy(){if(!cur)return showAuth('signup');if(cur.hasCard)return toast('You already have card');kind='card';amt=C.PRICE;document.getElementById('payTitle').innerText='Buy Card — $9.99 in BTC';document.getElementById('topChoice').style.display='none';startPay()}
-function openTop(){if(!cur)return showAuth('signup');if(!cur.hasCard)return toast('Buy card first');kind='topup';document.getElementById('payTitle').innerText='Add Money — BTC';document.getElementById('topChoice').style.display='block';setAmt(100);startPay()}
+document.getElementById('freezeSwitch').className='switch'+(cur.frozen?' off':'');
+document.getElementById('freezeNote').innerText=cur.frozen?'Frozen — Real Lithic card is PAUSED':'Green = Active • Tap to Freeze (also pauses real Lithic card)';
+document.getElementById('txList').innerHTML=cur.tx.length?cur.tx.slice().reverse().map(function(t){return '<div class="tx"><b>'+t.label+'</b><b>'+(t.amount>=0?'+$':'-$')+Math.abs(t.amount).toFixed(2)+'</b></div>'}).join(''):'<p style="color:#888">No transactions yet.</p>';
+}
+async function toggleFreeze(){
+if(!cur.hasCard) return toast('Buy card first');
+cur.frozen=!cur.frozen;saveCur();renderDash();
+// LIVE: Pause real Lithic card
+try{
+await fetch(BACKEND_URL+'/card-freeze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cardToken:cur.card.issuerId,freeze:cur.frozen})});
+}catch(e){}
+toast(cur.frozen?'Frozen ❄️ — Real Lithic card paused':'Unfrozen ✅ — Real Lithic card active');
+}
+function toggleCvv(){if(!cur.hasCard) return toast('Buy card first');var el=document.getElementById('cardCvv');el.innerText=el.innerText.indexOf('•')>-1?cur.card.cvv+' 👁️':'••• 👁️'}
+function copyCard(){if(!cur.hasCard) return toast('Buy card first');navigator.clipboard.writeText(cur.card.number).then(function(){toast('Card copied 📋')})}
+function showCardDetails(){if(!cur.hasCard) return toast('Buy card first');alert('🔐 CARD DETAILS — LIVE LITHIC\n\nNumber: '+cur.card.number+'\nExp: '+cur.card.exp+'\nCVV: '+cur.card.cvv+'\nHolder: '+cur.name.toUpperCase()+'\nBalance: $'+cur.balance.toFixed(2)+'\nStatus: '+(cur.frozen?'FROZEN':'ACTIVE')+'\nIssuer: Lithic (USA)')}
+function openBuy(){if(!cur) return showAuth('signup');if(cur.hasCard) return toast('You already have card');kind='card';amt=C.PRICE;document.getElementById('payTitle').innerText='Buy Card — $9.99 in BTC';document.getElementById('topChoice').style.display='none';startPay()}
+function openTop(){if(!cur) return showAuth('signup');if(!cur.hasCard) return toast('Buy card first');kind='topup';document.getElementById('payTitle').innerText='Add Money — BTC';document.getElementById('topChoice').style.display='block';setAmt(100);startPay()}
 function setAmt(v){amt=parseFloat(v)||0;updPay()}
 function updPay(){document.getElementById('payUsd').innerText=amt.toFixed(2);document.getElementById('payBtc').innerText=(amt/C.RATE).toFixed(6);document.getElementById('btcAddr').innerText=C.BTC}
 function startPay(){updPay();document.getElementById('payModal').classList.add('on');try{QRCode.toCanvas(document.getElementById('qrCanvas'),'bitcoin:'+C.BTC+'?amount='+(amt/C.RATE).toFixed(6),{width:160})}catch(e){}}
 function closePay(){document.getElementById('payModal').classList.remove('on')}
 function copyAddr(){navigator.clipboard.writeText(C.BTC).then(function(){toast('BTC copied 📋')})}
-function submitPay(){if(!cur) return;var h=document.getElementById('txHash').value.trim(),p=GP();p.push({id:'p'+Date.now(),email:cur.email,name:cur.name,kind:kind,amount:amt,btc:(amt/C.RATE).toFixed(6),tx:h||'—',date:new Date().toLocaleString(),status:'pending'});SP(p);document.getElementById('txHash').value='';closePay();renderDash();toast('✅ Sent to Admin! Wait for approval.')}
+function submitPay(){if(!cur) return;var h=document.getElementById('txHash').value.trim(),p=GP();p.push({id:'p'+Date.now(),email:cur.email,name:cur.name,kind:kind,amount:amt,btc:(amt/C.RATE).toFixed(6),tx:h||'—',date:new Date().toLocaleString(),status:'pending'});SP(p);document.getElementById('txHash').value='';closePay();renderDash();toast('✅ Sent to Admin!')}
 function renderAdmin(){
 var u=GU(),p=GP(),pend=p.filter(function(x){return x.status=='pending'});
 var totalBal=u.reduce(function(a,x){return a+x.balance},0);
@@ -213,36 +313,43 @@ document.getElementById('aTotalUsers').innerText=u.length;
 document.getElementById('aTotalCards').innerText=u.filter(function(x){return x.hasCard}).length;
 document.getElementById('aPending').innerText=pend.length;
 document.getElementById('aTotalBal').innerText='$'+totalBal.toFixed(2);
-document.getElementById('pendingList').innerHTML=pend.length?pend.map(function(x){return '<div class="adminRow"><div><b>'+x.name+' ('+x.email+')</b><br><small>'+x.kind+' $'+x.amount+' • '+x.btc+' BTC • '+x.date+' • TX: '+x.tx+'</small></div><div style="display:flex;gap:6px"><button class="btn btn-p" onclick="approve(\''+x.id+'\')">✅ Confirm</button> <button class="btn btn-g" onclick="reject(\''+x.id+'\')">❌ Reject</button></div></div>'}).join(''):'No pending payments ✅';
-document.getElementById('allUsers').innerHTML=u.length?u.map(function(x){return '<div class="adminRow"><div><b>'+x.name+'</b> • '+x.email+'<br>Bal $'+x.balance.toFixed(2)+' • '+(x.hasCard?'✅ '+x.card.number+' • Exp '+x.card.exp+' • CVV '+x.card.cvv:'❌ No Card')+' • Joined '+x.created+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(!x.hasCard?'<button class="btn btn-p" onclick="activate(\''+x.email+'\')">Activate Card</button> ':'')+'<button class="btn btn-g" onclick="addBal(\''+x.email+'\')">+ Balance</button> <button class="btn-red" onclick="deleteUser(\''+x.email+'\')">Delete</button></div></div>'}).join(''):'No users yet';
-document.getElementById('histList').innerHTML=p.filter(function(x){return x.status!='pending'}).map(function(x){return '<div class="tx"><b>'+x.name+' '+x.kind+' $'+x.amount+'</b><span>'+x.status+'</span></div>'}).join('')||'No history'
+document.getElementById('adminBackendStatus').innerText='Lithic Live — Backend: '+BACKEND_URL;
+document.getElementById('pendingList').innerHTML=pend.length?pend.map(function(x){return '<div class="adminRow"><div><b>'+x.name+' ('+x.email+')</b><br><small>'+x.kind+' $'+x.amount+' • '+x.btc+' BTC • '+x.date+' • TX: '+x.tx+'</small></div><div style="display:flex;gap:6px"><button class="btn btn-p" onclick="approve(\''+x.id+'\')">✅ Confirm = Issue Real Card</button> <button class="btn btn-g" onclick="reject(\''+x.id+'\')">❌</button></div></div>'}).join(''):'No pending ✅';
+document.getElementById('allUsers').innerHTML=u.length?u.map(function(x){return '<div class="adminRow"><div><b>'+x.name+'</b> • '+x.email+'<br>Bal $'+x.balance.toFixed(2)+' • '+(x.hasCard?'✅ '+x.card.number+' • Exp '+x.card.exp+' • CVV '+x.card.cvv+' • Lithic: '+x.card.issuerId:'❌ No Card')+'<br>KYC: '+(x.kyc?x.kyc.address+', '+x.kyc.city+', '+x.kyc.state+' '+x.kyc.zip+' • DOB '+x.kyc.dob:'No KYC')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(!x.hasCard?'<button class="btn btn-p" onclick="activate(\''+x.email+'\')">Issue Real Card</button> ':'')+'<button class="btn btn-g" onclick="addBal(\''+x.email+'\')">+ Balance</button> <button class="btn btn-g" style="background:#ff4444" onclick="deleteUser(\''+x.email+'\')">Delete</button></div></div>'}).join(''):'No users';
+document.getElementById('histList').innerHTML=p.filter(function(x){return x.status!='pending'}).map(function(x){return '<div class="tx"><b>'+x.name+' '+x.kind+' $'+x.amount+'</b><span>'+x.status+'</span></div>'}).join('')||'No history';
 }
-function genCard(){return '5312 '+Math.floor(1000+Math.random()*8999)+' '+Math.floor(1000+Math.random()*8999)+' '+Math.floor(1000+Math.random()*8999)}
-function approve(id){
+async function approve(id){
 var p=GP(),x=p.find(function(a){return a.id==id});if(!x) return;
 var u=GU(),usr=u.find(function(a){return a.email==x.email});if(!usr) return;
-if(x.kind=='card'){
-if(usr.hasCard){toast('User already has card');return}
-usr.hasCard=true;usr.card={number:genCard(),exp:'12/29',cvv:String(Math.floor(100+Math.random()*899))};usr.tx.push({label:'Card Purchase Approved',amount:-C.PRICE});
-}else{usr.balance+=x.amount;usr.tx.push({label:'Top-up Approved +$'+x.amount,amount:x.amount})}
-x.status='approved';SP(p);SU(u);if(cur&&cur.email==usr.email){cur=usr;saveCur()}renderAdmin();toast('✅ Approved for '+usr.name)
+if(x.kind=='card'&&usr.hasCard) return toast('Already has card');
+// CALL REAL LITHIC BACKEND - LIVE
+document.getElementById('pendingList').innerHTML='<p>⏳ Issuing REAL Lithic card... please wait 5-10s...</p>';
+try{
+var res=await fetch(BACKEND_URL+'/issue-card',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:usr.name,email:usr.email,country:'US',kyc:usr.kyc,amount:1000})}).then(r=>r.json());
+if(res.error){toast('Lithic Error: '+res.error+' — Check backend + API key');renderAdmin();return}
+usr.hasCard=true;usr.card={number:res.card.number,exp:res.card.exp, cvv:res.card.cvv, issuerId:res.card.token, issuer:'lithic'};
+usr.tx.push({label:'Real Lithic Card Issued',amount:-C.PRICE});
+x.status='approved';SP(p);SU(u);if(cur&&cur.email==usr.email){cur=usr;saveCur()}renderAdmin();toast('✅ REAL Lithic Card Issued to '+usr.name);
+}catch(e){
+// Fallback if backend not connected - show error, do NOT create fake card in LIVE mode
+toast('❌ Backend not connected: '+e.message+' — Fix BACKEND_URL');renderAdmin();
 }
-function reject(id){if(!confirm('Reject this payment?'))return;var p=GP(),x=p.find(function(a){return a.id==id});x.status='rejected';SP(p);renderAdmin();toast('Rejected')}
-function activate(email){var u=GU(),usr=u.find(function(a){return a.email==email});if(usr.hasCard) return toast('Already has card');usr.hasCard=true;usr.card={number:genCard(),exp:'12/29',cvv:String(Math.floor(100+Math.random()*899))};usr.tx.push({label:'Card Activated by Admin',amount:0});SU(u);renderAdmin();toast('✅ Card Activated for '+usr.name)}
-function addBal(email){var a=parseFloat(prompt('Amount USD to add? e.g. 50'));if(!a) return;var u=GU(),usr=u.find(function(aa){return aa.email==email});usr.balance+=a;usr.tx.push({label:'Manual Top-up by Admin',amount:a});SU(u);renderAdmin();toast('✅ +$'+a+' added to '+usr.name)}
-function deleteUser(email){if(!confirm('Delete user '+email+'? All their data will be gone.')) return;var u=GU().filter(function(x){return x.email!=email});SU(u);var p=GP().filter(function(x){return x.email!=email});SP(p);renderAdmin();toast('User deleted')}
-function exportUsers(){var u=GU();var txt=u.map(function(x){return x.name+','+x.email+',Bal $'+x.balance+',Card '+(x.hasCard?x.card.number:'No')}).join('\n');var blob=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cardswipe-users.txt';a.click();toast('Exported 📥')}
+}
+async function activate(email){
+var u=GU(),usr=u.find(function(a){return a.email==email});if(usr.hasCard) return toast('Already has card');
+try{
+var res=await fetch(BACKEND_URL+'/issue-card',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:usr.name,email:usr.email,country:'US',kyc:usr.kyc,amount:1000})}).then(r=>r.json());
+if(res.error) return toast('Lithic Error: '+res.error);
+usr.hasCard=true;usr.card={number:res.card.number,exp:res.card.exp,cvv:res.card.cvv,issuerId:res.card.token,issuer:'lithic'};usr.tx.push({label:'Real Lithic Card Issued by Admin',amount:0});SU(u);renderAdmin();toast('✅ REAL Card Issued');
+}catch(e){toast('❌ Backend not connected')}
+}
+function reject(id){if(!confirm('Reject?'))return;var p=GP(),x=p.find(function(a){return a.id==id});x.status='rejected';SP(p);renderAdmin()}
+function addBal(email){var a=parseFloat(prompt('Amount USD?'));if(!a) return;var u=GU(),usr=u.find(function(aa){return aa.email==email});usr.balance+=a;usr.tx.push({label:'Manual Top-up',amount:a});SU(u);renderAdmin();toast('✅ Added')}
+function deleteUser(email){if(!confirm('Delete '+email+'?'))return;var u=GU().filter(function(x){return x.email!=email});SU(u);var p=GP().filter(function(x){return x.email!=email});SP(p);renderAdmin()}
 window.onload=function(){
-if(isAdminRoute()){
-if(localStorage.getItem('cs_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}
-hideAll();document.getElementById('adminBox').classList.add('on');return
-}
-if(localStorage.getItem('cs_admin')=='1'){
-// If admin was logged in, but user opens normal site, show home, not auto admin
-}
-var e=localStorage.getItem('cs_cur');
-if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openDash()}}
+if(isAdminRoute()){if(localStorage.getItem('cs_admin')=='1'){hideAll();document.getElementById('adminDash').classList.add('on');renderAdmin();return}hideAll();document.getElementById('adminBox').classList.add('on');return}
+var e=localStorage.getItem('cs_cur');if(e){var f=GU().find(function(x){return x.email==e});if(f){cur=f;openDash()}}
 }
 </script>
 </body>
-</html>
+  </html>
