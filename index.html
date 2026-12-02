@@ -118,4 +118,5 @@ window.adminAddManual=async(userId)=>{ let amt=parseFloat(prompt('How much USD t
 onSnapshot(query(collection(db,'pending'), where('status','==','pending')),()=>{ if(isAdmin) loadAdmin(); });
 onAuthStateChanged(auth, async(user)=>{ currentUser=user; if(checkAdminRoute()) return; if(user){ if(user.email.toLowerCase()===CONFIG.ADMIN_EMAIL && window.location.pathname.includes('/admin')){ isAdmin=true; hideAll(); document.getElementById('adminDash').classList.add('active'); loadAdmin(); return } await loadProfile(user.uid); listenUser(user.uid); } else { if(!checkAdminRoute()) showHome(); } });
 if(checkAdminRoute()){ }
-</script></body></html>
+</script></body>
+</html>
